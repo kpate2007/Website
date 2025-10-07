@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0d1117" />
+    <title>Terminal Portfolio</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-theme="dark">
+    <noscript>
+      This site is an interactive terminal and requires JavaScript enabled.
+    </noscript>
+
+    <main id="terminal" role="application" aria-label="Personal terminal website">
+      <div id="output" aria-live="polite" aria-atomic="false"></div>
+      <div id="input-line" class="input-line">
+        <span class="prompt" aria-hidden="true"></span>
+        <input id="cmdline" type="text" spellcheck="false" autocomplete="off" aria-label="Command input" />
+      </div>
+    </main>
+
+    <script defer src="./config.js"></script>
+    <script defer src="./script.js"></script>
+  </body>
+</html>

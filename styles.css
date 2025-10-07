@@ -1,0 +1,125 @@
+/* Terminal-style personal site */
+:root {
+  --bg: #0d1117;
+  --fg: #c9d1d9;
+  --muted: #8b949e;
+  --accent: #2ea043;
+  --link: #58a6ff;
+  --prompt: #2ea043;
+  --shadow: rgba(0, 0, 0, 0.35);
+}
+
+/* Themes */
+body[data-theme="dark"] {
+  --bg: #0d1117;
+  --fg: #c9d1d9;
+  --muted: #8b949e;
+  --accent: #2ea043;
+  --link: #58a6ff;
+  --prompt: #2ea043;
+}
+
+body[data-theme="light"] {
+  --bg: #f7f7f8;
+  --fg: #111217;
+  --muted: #5b6068;
+  --accent: #0a84ff;
+  --link: #1b6eff;
+  --prompt: #00834f;
+}
+
+body[data-theme="matrix"] {
+  --bg: #000000;
+  --fg: #aaf0c8;
+  --muted: #4bbf88;
+  --accent: #00f0a8;
+  --link: #42f5c8;
+  --prompt: #00ff88;
+}
+
+body[data-theme="dracula"] {
+  --bg: #282a36;
+  --fg: #f8f8f2;
+  --muted: #bdc3c7;
+  --accent: #bd93f9;
+  --link: #8be9fd;
+  --prompt: #50fa7b;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#terminal {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+#output {
+  flex: 1 1 auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.input-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in oklab, var(--fg), transparent 88%);
+}
+
+.prompt {
+  color: var(--prompt);
+  text-shadow: 0 0 12px color-mix(in oklab, var(--prompt), transparent 50%);
+}
+
+#cmdline {
+  appearance: none;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--fg);
+  font: inherit;
+  width: 100%;
+}
+
+.line { margin: 6px 0; }
+.dim { color: var(--muted); }
+.accent { color: var(--accent); }
+
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+hr {
+  border: none;
+  border-top: 1px dashed color-mix(in oklab, var(--fg), transparent 70%);
+  margin: 12px 0;
+}
+
+/* Mobile tweaks */
+@media (max-width: 640px) {
+  #terminal { padding: 16px 12px 32px; }
+  .input-line { gap: 6px; }
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: color-mix(in oklab, var(--fg), transparent 80%); border-radius: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
